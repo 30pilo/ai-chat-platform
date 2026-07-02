@@ -21,13 +21,11 @@ router = APIRouter(
 def add_message(
         chat_id: int,
         data: MessageCreate,
-        db: Session = Depends(get_db),
-        current_user=Depends(get_current_user)
+        db: Session = Depends(get_db)
 ):
 
     chat = db.query(Chat).filter(
         Chat.id == chat_id,
-        Chat.user_id == current_user.id
     ).first()
 
     if not chat:
@@ -58,7 +56,10 @@ def add_message(
     })
 
     # Generate AI response using the whole conversation
-    ai_text = generate_ai_response(ai_messages, user_id=current_user.id)
+    ai_text = generate_ai_response(
+        ai_messages,
+        user_id="chat_" + str(chat_id)
+    )
 
     # Save AI response
     ai_message = create_message(

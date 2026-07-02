@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, Text, ForeignKey
 from sqlalchemy.orm import relationship
 
 from app.db.database import Base
+from sqlalchemy import Column, Integer, Text, ForeignKey, String
 
 
 class Message(Base):
